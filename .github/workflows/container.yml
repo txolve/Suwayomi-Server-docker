@@ -20,8 +20,8 @@ on:
         required: false
 
 env:
-  server_repo: ${{ inputs.tachidesk_release_type == 'stable' && 'Suwayomi-Server' || 'Suwayomi-Server-preview' }}
-  test_image_tag: ghcr.io/txolve/suwayomi-server:testing
+  server_repo: ${{ inputs.tachidesk_release_type == 'stable' && 'Suwayomi-Server' || 'Suwayomi-Server' }}
+  test_image_tag: ghcr.io/txolve/suwayomi-server:master
   this_actions_run_url: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
 jobs:
