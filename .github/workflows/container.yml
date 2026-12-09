@@ -20,7 +20,7 @@ on:
         required: false
 
 env:
-  server_repo: ${{ inputs.tachidesk_release_type == 'stable' && 'Suwayomi-Server/releases/latest' || 'Suwayomi-Server/releases/tag/nightly/latest' }}
+  server_repo: ${{ inputs.tachidesk_release_type == 'stable' && 'Suwayomi-Server/releases/latest' || 'nightly' }} # ${{ env.server_repo }}
   test_image_tag: ghcr.io/txolve/suwayomi-server:master
   this_actions_run_url: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
@@ -51,7 +51,7 @@ jobs:
       - name: Get latest release metadata
         id: get_latest_release_metadata
         run: |
-          curl -s https://api.github.com/repos/txolve/${{ env.server_repo }} > ${{ runner.temp }}/latest_release.json
+          curl -s https://api.github.com/repos/txolve/Suwayomi-Server/releases > ${{ runner.temp }}/latest_release.json
           release_url=$(jq -r '.assets[] | select(.content_type == "application/java-archive") | .browser_download_url' ${{ runner.temp }}/latest_release.json)
           release_tag=$(jq -r '.tag_name' ${{ runner.temp }}/latest_release.json)
           release_filename=$(basename $release_url)
