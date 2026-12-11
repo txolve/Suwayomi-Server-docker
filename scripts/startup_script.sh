@@ -87,13 +87,15 @@ sed -i -r "s/server.jwtTokenExpiry = \"(.*?)\"( #)?/server.jwtTokenExpiry = \"${
 sed -i -r "s/server.jwtRefreshExpiry = \"(.*?)\"( #)?/server.jwtRefreshExpiry = \"${JWT_REFRESH_EXPIRY:-\1}\" #/" /home/suwayomi/.local/share/Tachidesk/server.conf
 
 # OIDC SSO
-sed -i -r "s/server.oidcIssuer = \"(.*?)\"( #)?/server.oidcIssuer = \"${OIDC_ISSUER:-\1}\" #/" /home/suwayomi/.local/share/Tachidesk/server.conf
+# NOTE: URL-valued settings use "|" as the sed delimiter because the values contain "/"
+# (same reason server.flareSolverrUrl does below)
+sed -i -r "s|server.oidcIssuer = \"(.*?)\"( #)?|server.oidcIssuer = \"${OIDC_ISSUER:-\1}\" #|" /home/suwayomi/.local/share/Tachidesk/server.conf
 sed -i -r "s/server.oidcClientId = \"(.*?)\"( #)?/server.oidcClientId = \"${OIDC_CLIENT_ID:-\1}\" #/" /home/suwayomi/.local/share/Tachidesk/server.conf
 sed -i -r "s/server.oidcClientSecret = \"(.*?)\"( #)?/server.oidcClientSecret = \"${OIDC_CLIENT_SECRET:-\1}\" #/" /home/suwayomi/.local/share/Tachidesk/server.conf
 if [ -n "$OIDC_SCOPES" ]; then
     sed -i -r "s/server.oidcScopes = (\[.*?\])( #)?/server.oidcScopes = [\"${OIDC_SCOPES//,/\",\"}\"] #/" /home/suwayomi/.local/share/Tachidesk/server.conf
 fi
-sed -i -r "s/server.oidcRedirectUri = \"(.*?)\"( #)?/server.oidcRedirectUri = \"${OIDC_REDIRECT_URI:-\1}\" #/" /home/suwayomi/.local/share/Tachidesk/server.conf
+sed -i -r "s|server.oidcRedirectUri = \"(.*?)\"( #)?|server.oidcRedirectUri = \"${OIDC_REDIRECT_URI:-\1}\" #|" /home/suwayomi/.local/share/Tachidesk/server.conf
 sed -i -r "s/server.oidcAutoProvision = ([0-9]+|[a-zA-Z]+)( #)?/server.oidcAutoProvision = ${OIDC_AUTO_PROVISION:-\1} #/" /home/suwayomi/.local/share/Tachidesk/server.conf
 sed -i -r "s/server.oidcDeriveRedirectFromHeaders = ([0-9]+|[a-zA-Z]+)( #)?/server.oidcDeriveRedirectFromHeaders = ${OIDC_DERIVE_REDIRECT_FROM_HEADERS:-\1} #/" /home/suwayomi/.local/share/Tachidesk/server.conf
 
