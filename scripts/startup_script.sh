@@ -93,7 +93,9 @@ sed -i -r "s|server.oidcIssuer = \"(.*?)\"( #)?|server.oidcIssuer = \"${OIDC_ISS
 sed -i -r "s/server.oidcClientId = \"(.*?)\"( #)?/server.oidcClientId = \"${OIDC_CLIENT_ID:-\1}\" #/" /home/suwayomi/.local/share/Tachidesk/server.conf
 sed -i -r "s/server.oidcClientSecret = \"(.*?)\"( #)?/server.oidcClientSecret = \"${OIDC_CLIENT_SECRET:-\1}\" #/" /home/suwayomi/.local/share/Tachidesk/server.conf
 if [ -n "$OIDC_SCOPES" ]; then
-    sed -i -r "s/server.oidcScopes = (\[.*?\])( #)?/server.oidcScopes = [\"${OIDC_SCOPES//,/\",\"}\"] #/" /home/suwayomi/.local/share/Tachidesk/server.conf
+    # POSIX sh: dash has no ${var//pat/repl}; convert commas to HOCON quoting via sed
+    OIDC_SCOPES_HOCON=$(printf '%s' "$OIDC_SCOPES" | sed 's/,/","/g')
+    sed -i -r "s/server.oidcScopes = (\[.*?\])( #)?/server.oidcScopes = [\"$OIDC_SCOPES_HOCON\"] #/" /home/suwayomi/.local/share/Tachidesk/server.conf
 fi
 sed -i -r "s|server.oidcRedirectUri = \"(.*?)\"( #)?|server.oidcRedirectUri = \"${OIDC_REDIRECT_URI:-\1}\" #|" /home/suwayomi/.local/share/Tachidesk/server.conf
 sed -i -r "s/server.oidcAutoProvision = ([0-9]+|[a-zA-Z]+)( #)?/server.oidcAutoProvision = ${OIDC_AUTO_PROVISION:-\1} #/" /home/suwayomi/.local/share/Tachidesk/server.conf
