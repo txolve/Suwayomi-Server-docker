@@ -129,6 +129,13 @@ jobs:
             -e JWT_AUDIENCE=suwayomi-server-api2 \
             -e JWT_TOKEN_EXPIRY=10m \
             -e JWT_REFRESH_EXPIRY=30d \
+            -e OIDC_ISSUER=https://auth.test.example.com/application/o/suwayomi/ \
+            -e OIDC_CLIENT_ID=test_client_id \
+            -e OIDC_CLIENT_SECRET=test_client_secret \
+            -e OIDC_SCOPES=openid,profile,email \
+            -e OIDC_REDIRECT_URI=https://manga.test.example.com/api/v1/oidc/callback \
+            -e OIDC_AUTO_PROVISION=false \
+            -e OIDC_DERIVE_REDIRECT_FROM_HEADERS=true \
             -e DEBUG=true \
             -e MAX_LOG_FILES=1000 \
             -e MAX_LOG_FILE_SIZE=1000mb \
